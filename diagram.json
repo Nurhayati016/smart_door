@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Nur Hayati",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -166.8,
+      "left": -73,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led2", "top": -138, "left": -34.6, "attrs": { "color": "red" } },
+    { "type": "wokwi-servo", "id": "servo1", "top": 5.8, "left": -267.8, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid1", "top": -12.25, "left": 195.44, "attrs": { "uid": "AB12CD34"
+}
+},
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -160.8,
+      "left": 97.8,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "led1:A", "esp:26", "yellow", [ "v67.2", "h19.2", "v163.2" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v96", "h19.6", "v182.4" ] ],
+    [ "led2:A", "esp:27", "yellow", [ "v0" ] ],
+    [ "led2:C", "esp:GND.1", "black", [ "v67.2", "h-18.8", "v182.4" ] ],
+    [ "bz1:1", "esp:25", "gray", [ "v28.8", "h-134.4", "v153.6" ] ],
+    [ "bz1:2", "esp:GND.1", "black", [ "v48", "h-173.2", "v182.4" ] ],
+    [ "rfid1:SDA", "esp:5", "blue", [ "h-38.4", "v57.6" ] ],
+    [ "rfid1:SCK", "esp:18", "purple", [ "h-48", "v57.6" ] ],
+    [ "rfid1:MOSI", "esp:23", "blue", [ "h-86.4", "v-9.6" ] ],
+    [ "rfid1:MISO", "esp:19", "purple", [ "h-57.6", "v38.4" ] ],
+    [ "rfid1:RST", "esp:22", "blue", [ "h-67.2", "v-19.2" ] ],
+    [ "rfid1:3.3V", "esp:3V3", "orange", [ "h-19.2", "v38.4", "h-57.6", "v-153.6", "h-124.8" ] ],
+    [ "rfid1:GND", "esp:GND.1", "black", [ "h-28.8", "v153.6", "h-211.2", "v-76.8" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h-29.8", "v88.2" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h-20.2", "v126.7" ] ],
+    [ "servo1:PWM", "esp:13", "green", [ "h-10.6", "v146" ] ]
+  ],
+  "dependencies": {}
+}
